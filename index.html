@@ -1,0 +1,121 @@
+# app.py (Requer 'pip install flask')
+from flask import Flask, request, render_template, redirect, url_for, flash
+
+app = Flask(__name__)
+app.secret_key = 'chave_secreta_clipdark' # Necessário para mensagens de flash
+
+# Rota principal para carregar o HTML da interface
+@app.route('/')
+def index():
+    return render_template('index.html')
+
+# Rota de simulação para o Upload de Mídia
+@app.route('/upload', methods=['POST'])
+def upload_file():
+    if 'files' not in request.files:
+        flash('Nenhum arquivo enviado.')
+        return redirect(url_for('index'))
+    
+    files = request.files.getlist('files')
+    uploaded_count = 0
+    
+    for file in files:
+        if file.filename == '':
+            continue
+        
+        # Simulação: Salva o arquivo em algum lugar e confirma o upload
+        # Em um editor real, o arquivo seria processado aqui.
+        print(f"Arquivo recebido: {file.filename}")
+        uploaded_count += 1
+        
+    flash(f'{uploaded_count} mídias simuladamente importadas com sucesso! (Edição real não implementada)')
+    return redirect(url_for('index'))
+
+# Rota de simulação para a Renderização/Exportação
+@app.route('/exportar', methods=['POST'])
+def export_video():
+    # Simulação: Aqui seria o código complexo que usa FFmpeg
+    # para juntar o vídeo, imagem e GIF.
+    
+    print("Iniciando simulação de renderização...")
+    # Tempo de espera simulado (processamento)
+    import time
+    time.sleep(3) 
+    
+    print("Simulação de renderização concluída.")
+    flash('Vídeo exportado com sucesso! (Apenas simulação da conclusão do processo)')
+    return re<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClipDark Web - Editor Simples</title>
+    <link rel="stylesheet" href="style.css"> </head>
+<body>
+
+    <div class="area-superior">
+        
+        <div class="painel painel-midia">
+            <h4>Seus Arquivos de Mídia</h4>
+            <form id="uploadForm" action="/upload" method="POST" enctype="multipart/form-data" style="margin-bottom: 15px;">
+                <input type="file" name="files" id="fileInput" multiple style="display: none;">
+                <button type="submit" class="btn-importar" onclick="document.getElementById('fileInput').click(); return false;">
+                    ➕ Importar Mídia
+                </button>
+            </form>
+            
+            <div id="mediaList">
+                <div class="item-midia">📹 video_exemplo.mp4</div>
+                <div class="item-midia">🖼️ logo_marca.png</div>
+                <div class="item-midia">✨ confete_animado.gif</div>
+            </div>
+        </div>
+        
+        <div class="painel painel-visualizacao">
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                <ul class="flash-messages">
+                {% for message in messages %}
+                  <li style="color: var(--cor-destaque); background: #333; padding: 5px; border-radius: 4px; margin-bottom: 10px;">{{ message }}</li>
+                {% endfor %}
+                </ul>
+              {% endif %}
+            {% endwith %}
+
+            <div class="monitor">
+                MONITOR DE VÍDEO (Simulação)<br>
+                <span style="color: var(--cor-destaque);">PRONTO PARA EDIÇÃO</span>
+            </div>
+            
+            <div style="margin-top: 15px;">
+                <button class="btn-acao">✂️ Cortar</button>
+                <button class="btn-acao">✏️ Adicionar GIF/Imagem</button>
+                
+                <form action="/exportar" method="POST" style="display: inline-block;">
+                    <button type="submit" class="btn-acao btn-render">EXPORTAR VÍDEO FINAL</button>
+                </form>
+            </div>
+        </div>
+        
+    </div>
+
+    <div class="linha-do-tempo">
+        <div class="trilha">
+            <div class="label-trilha">VÍDEO</div>
+            <div class="clipe video">Vídeo Principal (0:00 - 0:15)</div>
+        </div>
+        <div class="trilha">
+            <div class="label-trilha">IMAGEM/GIF</div>
+            <div class="clipe gif" style="margin-left: 200px;">Confete.gif (0:05 - 0:08)</div>
+        </div>
+    </div>
+
+</body>
+</html>direct(url_for('index'))
+
+
+if __name__ == '__main__':
+    # Cria os arquivos necessários para o Flask
+    # Você precisaria criar a pasta 'templates' e mover o 'index.html' para lá
+    # Para simplificar, vou rodar sem a pasta 'templates' e usar o index.html na raiz
+    app.run(debug=True)

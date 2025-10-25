@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClipDark Web - Editor Simples</title>
+    <link rel="stylesheet" href="style.css"> </head>
+<body>
+
+    <div class="area-superior">
+        
+        <div class="painel painel-midia">
+            <h4>Seus Arquivos de Mídia</h4>
+            <form id="uploadForm" action="/upload" method="POST" enctype="multipart/form-data">
+                <input type="file" name="files" id="fileInput" multiple style="display: none;">
+                <button type="button" class="btn-importar" onclick="document.getElementById('fileInput').click()">
+                    ➕ Importar Mídia
+                </button>
+            </form>
+            
+            <div id="mediaList">
+                <div class="item-midia">📹 video_exemplo.mp4</div>
+                <div class="item-midia">🖼️ logo_marca.png</div>
+                <div class="item-midia">✨ confete_animado.gif</div>
+            </div>
+        </div>
+        
+        <div class="painel painel-visualizacao">
+            <div class="monitor">
+                MONITOR DE VÍDEO (Simulação)<br>
+                <span style="color: var(--cor-destaque);">PRONTO PARA EDIÇÃO</span>
+            </div>
+            <div style="margin-top: 15px;">
+                <button class="btn-acao">✂️ Cortar</button>
+                <button class="btn-acao">✏️ Adicionar GIF/Imagem</button>
+                <button class="btn-acao btn-render">EXPORTAR VÍDEO FINAL</button>
+            </div>
+        </div>
+        
+    </div>
+
+    <div class="linha-do-tempo">
+        <div class="trilha">
+            <div class="label-trilha">VÍDEO</div>
+            <div class="clipe video">Vídeo Principal</div>
+        </div>
+        <div class="trilha">
+            <div class="label-trilha">IMAGEM/GIF</div>
+            <div class="clipe gif" style="margin-left: 200px;">Confete.gif</div>
+        </div>
+    </div>
+
+</body>
+</html>
